@@ -1,15 +1,16 @@
 # X-Noise-Canceler
 
-A Chrome Extension (Manifest V3) that automatically hides low-effort and engagement-bait posts on X (Twitter).
+A Chrome Extension (Manifest V3) that automatically hides low-effort, engagement-bait posts, and ads on X (Twitter). Now powered by **Gemini AI** for intelligent content classification!
 
 ## Features
 
-- **Dynamic Content Detection**: Uses MutationObserver to detect new tweets as you scroll
-- **Text-Based Filtering**: Identifies common engagement-bait phrases
-- **Heuristic Analysis**: Flags short, one-sentence questions with stock images
-- **High-Value Protection**: Preserves tweets with tech links, code blocks, and verified orgs
-- **Custom Keywords**: Add your own blacklist
-- **Session Counter**: Tracks how many posts have been hidden
+- **AI-Powered Filtering**: Uses Gemini API (Gemini-3-Flash-Preview) to accurately distinguish genuine technical conversations from engagement bait, shitposts, and ads.
+- **Dynamic Content Detection**: Uses MutationObserver to detect new tweets seamlessly as you scroll.
+- **Seamless Infinite Scroll**: Smooth scrolling experience with no layout jumps, utilizing modern browser scroll anchoring.
+- **Text & Heuristic Analysis**: Identifies common engagement-bait phrases, short questions with images, and purely non-educational videos.
+- **High-Value Protection**: Preserves tweets with tech links, code blocks, and verified orgs (even if they sound like engagement bait).
+- **Custom Keywords**: Add your own custom blacklist to hide specific topics.
+- **Session Counter**: Tracks how many posts have been hidden.
 
 ## File Structure
 
@@ -20,7 +21,7 @@ no_more_shitposts/
 ├── popup.html        # Popup UI
 ├── popup.js          # Popup logic
 ├── styles.css       # Popup styles
-├── background.js    # Service worker
+├── background.js    # Service worker (AI Integration)
 ├── icons/           # Extension icons (you need to add these)
 └── README.md        # This file
 ```
@@ -41,21 +42,24 @@ no_more_shitposts/
 3. **Usage**:
    - Visit X (twitter.com or x.com)
    - Click the extension icon to open the popup
+   - **(New!)** Enter your Gemini API Key in the UI to enable AI filtering, and click "Save API Key". You can also test your key.
    - Toggle filtering on/off
-   - Add custom keywords to blacklist
+   - Add custom keywords to the blacklist
 
 ## Filtering Logic
 
 ### Hides:
-- Tweets with engagement-bait phrases (e.g., "How I went from 0 to $10k/month")
-- Short questions (≤15 words) paired with images
-- Stock setup/desk photos
-- Custom user-defined keywords
+- **(AI)** AI-detected engagement bait, "wage bragging" ("0 to 100k"), ragebait, and ads/sponsored posts.
+- Tweets with explicit engagement-bait phrases (e.g., "How I went from 0 to $10k/month").
+- Short questions (≤15 words) paired with images.
+- Stock setup/desk photos.
+- Custom user-defined keywords.
 
 ### Preserves:
-- Tweets with GitHub, Dev.to, Stack Overflow links
-- Tweets containing code blocks
-- Verified organization accounts
+- **(AI)** Genuine technical posts, programming questions, actual code discussion, or tech media.
+- Tweets with GitHub, Dev.to, Stack Overflow links.
+- Tweets containing code blocks.
+- Verified organization accounts.
 
 ## Custom Icons SVG
 
@@ -70,6 +74,6 @@ no_more_shitposts/
 
 ## Notes
 
-- The extension requires permissions for `twitter.com` and `x.com`
-- Custom keyword changes take effect on next page refresh
-- The hidden counter resets when you close Chrome (session-based)
+- The extension requires permissions for `twitter.com`, `x.com`, and `generativelanguage.googleapis.com` (for AI).
+- Custom keyword changes take effect on the next page refresh.
+- The hidden counter resets when you close Chrome (session-based).
