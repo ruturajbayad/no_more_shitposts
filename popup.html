@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X-Noise-Canceler</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <h1>X-Noise-Canceler</h1>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Toggle Section -->
+      <section class="toggle-section">
+        <div class="toggle-label">
+          <span class="toggle-title">Filter Noise</span>
+          <span class="toggle-description">Hide low-effort & engagement-bait posts</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="enableToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <div class="stat-card">
+          <span class="stat-number" id="hiddenCount">0</span>
+          <span class="stat-label">Posts Hidden</span>
+        </div>
+        <button class="reset-btn" id="resetBtn" title="Reset counter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C9.17157 3 6.68629 4.34315 5.12132 6.5"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M3 4V8H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- Custom Blacklist Section -->
+      <section class="blacklist-section">
+        <h2>Custom Keywords</h2>
+        <p class="blacklist-description">Add keywords to hide tweets containing these terms</p>
+        <textarea id="blacklistInput"
+          placeholder="Enter keywords (one per line)&#10;Example:&#10;buy crypto&#10;follow for follow"
+          rows="5"></textarea>
+        <button class="save-btn" id="saveBlacklist">Save Keywords</button>
+      </section>
+
+      <!-- AI Integration Section -->
+      <section class="ai-section" style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #333;">
+        <h2>Gemini AI Integration</h2>
+        <p class="blacklist-description" style="font-size: 11px; margin-bottom: 8px;">Enter your Gemini API Key for
+          accurate AI-based filtering of ads and shitposts.</p>
+        <input type="password" id="geminiApiKeyInput" placeholder="Enter Gemini API Key"
+          style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #444; background: #1a1a1a; color: #fff; margin-bottom: 10px;" />
+        <div style="display: flex; gap: 8px;">
+          <button class="save-btn" id="saveApiKey" style="background: #1d9bf0; flex: 1;">Save API Key</button>
+          <button class="save-btn" id="testApiKey" style="background: #38444d; flex: 1;">Test API Key</button>
+        </div>
+        <p id="apiTestResult" style="font-size: 11px; margin-top: 8px; text-align: center;"></p>
+      </section>
+
+      <!-- Info Section -->
+      <section class="info-section">
+        <div class="info-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+            <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="8" r="1" fill="currentColor" />
+          </svg>
+          <span>Filters: engagement bait, low-effort questions with images</span>
+        </div>
+        <div class="info-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+          </svg>
+          <span>Preserves: tech links, code blocks, verified orgs</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>v1.0.0</span>
+      <a href="#" id="feedbackLink">Feedback</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
